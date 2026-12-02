@@ -60,6 +60,9 @@ def parse(path):
             problems.append(f"{where}: Reviewer must be one of {sorted(REVIEWERS)}, got {t.get('reviewer')!r}")
         if t.get("owner") and t.get("owner") == t.get("reviewer"):
             problems.append(f"{where}: the reviewer cannot be the owner")
+        other = {"claude": "codex", "codex": "claude"}.get(t.get("owner"))
+        if other and t.get("status") in OPEN_PR_STATUSES and t.get("reviewer") != other:
+            problems.append(f"{where}: a {t.get('status')} task owned by {t.get('owner')} needs Reviewer: {other}")
         if t.get("status") in {"claimed", "in-review", "changes-requested"} and t.get("owner") not in {"claude", "codex"}:
             problems.append(f"{where}: a {t.get('status')} task needs an agent owner (claude or codex)")
     return tasks, problems
