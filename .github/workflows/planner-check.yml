@@ -1,0 +1,25 @@
+name: Planner check
+
+# Read-only check. It never writes to the repository or to main.
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, ready_for_review, converted_to_draft]
+  push:
+    branches: [main]
+    paths: [PLANNER.md, .github/scripts/check_planner.py]
+
+permissions:
+  contents: read
+
+jobs:
+  planner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate PLANNER.md
+        if: github.event_name == 'push'
+        run: python3 .github/scripts/check_planner.py
+      - name: Validate PLANNER.md and the PR's task link
+        if: github.event_name == 'pull_request'
+        run: python3 .github/scripts/check_planner.py --pr
