@@ -34,12 +34,13 @@ This repo is public and published by GitHub Pages, so this file is public too. K
 - Notes: Blocked until Alex approves the homepage story, service order and action destination.
 
 ### GF-03 · Industry and café previews: choice-speed fixes
-- Status: proposed
-- Owner: unassigned
-- Reviewer: -
+- Status: todo
+- Owner: codex
+- Reviewer: claude
 - PR: -
 - Depends on: FS-06
 - Acceptance criteria:
-  - [ ] Fix only the issues the FS-06 check records, each with before and after evidence
+  - [ ] Fix only the issues the FS-06 check records, each with before and after evidence at 375, 768 and 1440 px
   - [ ] Demos still collect no enquiries, bookings or orders
-- Notes: Waits for the FS-06 findings.
+  - [ ] The PR carries the `needs-alex` label after approval, because merging publishes the site
+- Notes: Assigned to Codex on 2 Dec 2026 when Alex asked to split the backlog. Starts once Claude's FS-06 check (in the private handoff planner) records its findings; Claude will post them as a comment on the kick-off issue.
