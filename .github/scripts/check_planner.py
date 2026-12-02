@@ -19,7 +19,9 @@ REVIEWERS = {"claude", "codex", "alex", "-"}
 OPEN_PR_STATUSES = {"claimed", "in-review", "changes-requested", "done"}
 READY_PR_STATUSES = {"in-review", "changes-requested", "done"}
 HEADING = re.compile(r"^### ([A-Z]{2,5}-\d{2,4}) \S")
-FIELD = re.compile(r"^- (Status|Owner|Reviewer): *(.*?) *$")
+FIELD = re.compile(r"^- (Status|Owner|Reviewer|PR|Depends on|Acceptance criteria|Notes): *(.*?) *$")
+CRITERION = re.compile(r"^\s+- \[[ xX]\] \S")
+REQUIRED = ["status", "owner", "reviewer", "pr", "depends on", "acceptance criteria", "notes"]
 TASK_REF = re.compile(r"\b([A-Z]{2,5}-\d{2,4}|PLANNER)\b")
 
 
@@ -32,16 +34,24 @@ def parse(path):
                 current = m.group(1)
                 if current in tasks:
                     problems.append(f"{path}:{n}: duplicate task ID {current}")
-                tasks[current] = {"line": n}
+                tasks[current] = {"line": n, "criteria": 0}
                 continue
             if line.startswith("## ") or line.startswith("### "):
                 current = None
                 continue
             f = FIELD.match(line)
             if current and f:
-                tasks[current][f.group(1).lower()] = f.group(2).strip("` ").lower()
+                key, value = f.group(1).lower(), f.group(2).strip("` ")
+                tasks[current][key] = value if key in ("pr", "notes") else value.lower()
+            elif current and CRITERION.match(line):
+                tasks[current]["criteria"] += 1
     for tid, t in tasks.items():
         where = f"{path}:{t['line']}: {tid}"
+        missing = [k for k in REQUIRED if k not in t]
+        if missing:
+            problems.append(f"{where}: missing field(s): " + ", ".join(m.capitalize() for m in missing))
+        if t["criteria"] == 0:
+            problems.append(f"{where}: needs at least one acceptance criterion as '  - [ ] ...'")
         if t.get("status") not in STATUSES:
             problems.append(f"{where}: Status must be one of {sorted(STATUSES)}, got {t.get('status')!r}")
         if t.get("owner") not in OWNERS:
@@ -81,6 +91,10 @@ def check_pr(tasks):
             if task.get("status") not in allowed:
                 state = "draft" if pr.get("draft") else "ready-for-review"
                 problems.append(f"{tid} is '{task.get('status')}' in this branch's {PLANNER}; a {state} PR needs one of {sorted(allowed)}")
+            number = pr.get("number")
+            link = task.get("pr", "")
+            if not pr.get("draft") and number and f"#{number}" not in link and f"/pull/{number}" not in link:
+                problems.append(f"{tid}: set its PR field in {PLANNER} to this PR (#{number}) before review")
     return problems
 
 

@@ -12,7 +12,7 @@ This repo is public and published by GitHub Pages, so this file is public too. K
 - Status: in-review
 - Owner: claude
 - Reviewer: codex
-- PR: opened with this change
+- PR: [#1](https://github.com/bakebread/gofinn/pull/1)
 - Depends on: -
 - Acceptance criteria:
   - [x] `PLANNER.md`, `AGENTS.md` and `CLAUDE.md` describe the claim, branch, PR, review and trailer rules
