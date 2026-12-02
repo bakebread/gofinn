@@ -1,0 +1,5 @@
+# Alex owns every path and is the only person who merges to main.
+# Claude and Codex review each other's PRs by mention (see AGENTS.md).
+# They are apps, not GitHub users, so they cannot be listed here and
+# their reviews do not count as required approvals.
+* @bakebread
