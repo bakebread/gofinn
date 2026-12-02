@@ -93,7 +93,8 @@ def check_pr(tasks):
                 problems.append(f"{tid} is '{task.get('status')}' in this branch's {PLANNER}; a {state} PR needs one of {sorted(allowed)}")
             number = pr.get("number")
             link = task.get("pr", "")
-            if not pr.get("draft") and number and f"#{number}" not in link and f"/pull/{number}" not in link:
+            names_pr = re.search(rf"(?:#|/pull/){number}(?!\d)", link) if number else None
+            if not pr.get("draft") and number and not names_pr:
                 problems.append(f"{tid}: set its PR field in {PLANNER} to this PR (#{number}) before review")
     return problems
 
