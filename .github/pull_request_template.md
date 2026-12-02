@@ -35,7 +35,7 @@ Task: TASK-ID
 - [ ] Suggested improvements are listed as follow-ups, separate from blockers
 - [ ] Verdict given: approve, or request changes
 
-## Merge (Alex only)
+## Merge (author agent, after approval)
 
 Squash-merge, and keep these trailers in the commit message. Add `Reviewed-By` only after that reviewer has actually approved.
 

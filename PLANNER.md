@@ -4,7 +4,7 @@ The single backlog for this repository. Claude and Codex work from this file; th
 
 This repo is public and published by GitHub Pages, so this file is public too. Keep it to fictional, review-safe content. Studio-level decisions live in Finn Studio's private planner and are referred to here by ID only (for example FS-01).
 
-**How it works:** only Alex moves a task to `todo`. An agent claims the first `todo` task by opening a draft PR, the other agent reviews it, and Alex merges. Merging the PR marks the task `done` on `main`, and publishes it. Statuses: `proposed`, `todo`, `claimed`, `in-review`, `changes-requested`, `blocked`, `done`.
+**How it works:** only Alex moves a task to `todo`. An agent claims the first `todo` task by opening a draft PR, the other agent reviews it, and the author merges once it is approved and checks pass. Merging the PR marks the task `done` on `main`. Because merging publishes the site, a change to a served page or asset also waits for Alex's final check. Statuses: `proposed`, `todo`, `claimed`, `in-review`, `changes-requested`, `blocked`, `done`.
 
 ## Queue
 
